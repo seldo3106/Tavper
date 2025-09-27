@@ -1,0 +1,102 @@
+body{
+    margin: 0;
+}
+h1{
+    padding-left: 30px;
+}
+
+#tavola{
+    padding-left: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    width: 1440px;
+}
+.periodo1, .periodo2{
+    display: flex;
+    width: 50%;
+}
+.periodo1{
+    justify-content: flex-start;
+}
+.periodo2{
+    justify-content: flex-end;
+}
+.bloccoF{
+    display: flex;
+    width: 83.333%;
+    padding-left: 200px;
+}
+
+/* Gli elementi */
+.elemento, .vuoto{
+    border-style: solid;
+    border-width: 1px;
+    /* width: 78px; */
+    width: 10.9%;
+    height: 80px;
+    text-align: center;
+    font-size: 15px;
+}
+.elemento *{
+    margin: 0;
+}
+.vuoto{
+    border-style: none;
+    border-left-style: solid;
+    /* border-left-width: 5px; */
+    border-right-style: solid;
+}
+
+/* tipi */
+#nonMetalli{
+    background-color: bisque;
+}
+#gasNobili{
+    background-color: burlywood;
+}
+#alcalini{
+    background-color: coral;
+}
+#alcalinoTerrosi{
+    background-color: darkcyan;
+}
+#semiMetallo{
+    background-color: cadetblue;
+}
+#alogeni{
+    background-color: orange;
+}
+#metalli{
+    background-color: violet;
+}
+#lantanidi{
+    background-color: lawngreen;
+}
+#attinidi{
+    background-color: brown;
+}
+
+/* info */
+#info{
+    position: fixed;
+    background-color: ivory;
+    width: 1000px;
+    height: 600px;
+    margin-left: 300px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 3px 3px;
+}
+#info *{
+    padding-left: 40px;
+}
+
+@media (max-width: 640px) {
+    #avv{
+        margin-left: 100px;
+        display: block;
+        position: absolute;
+        background-color: blue;
+        width: max-content;
+        height: max-content;
+    }
+}

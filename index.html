@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tavola periodica</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>Tavola periodica</h1>
+    <!-- Avvertenza-->
+    <div id="avv" style="display: none;">
+        <h1>Ruota il dispositivo per una migliore visualizzazione</h1>
+    </div>
+
+    <!-- Finestra info -->
+    <div id="info" style="display: none;">
+        <span id="close" onclick="chiudi()">&#10006;</span>
+        <h2>Informazioni sull'elemento</h2>
+        <p id="nome"></p>
+        <p id="infoNumAtomico"></p>
+        <p id="massa"></p>
+        <p id="fusione"></p>
+        <p id="ebollizione"></p>
+        <p id="densita"></p>
+        <p id="configurazione"></p>
+        <p id="elettronegativita"></p>
+        <p id="raggioAtomico"></p>
+        <p id="stato"></p>
+        <p id="colore"></p>
+        <p id="periodo"></p>
+        <p id="gruppo"></p>
+        <p id="blocco"></p>
+        <p id="annoScoperta"></p>
+    </div>
+
+    <div id="tavola">
+        <!-- Periodo 1 -->
+        <div class="periodo1">
+            <div class="elemento" onclick="info(dati[0])" id="nonMetalli">
+                <p id="numAtomico">1</p>
+                <h2 id="simbolo">H</h2>
+                <p id="nome">Idrogeno</p>
+            </div>
+        </div>
+        <div class="periodo2">
+            <div class="elemento" onclick="info(dati[1])" id="gasNobili">
+                <p id="numAtomico">2</p>
+                <h2 id="simbolo">He</h2>
+                <p id="nome">Elio</p>
+            </div>
+        </div>
+
+        <!-- Periodo 2 -->
+        <div class="periodo1">
+            <div class="elemento" id="alcalini" onclick="info(dati[2])">
+                <p id="numAtomico">3</p>
+                <h2 id="simbolo">Li</h2>
+                <p id="nome">Litio</p>
+            </div>
+            <div class="elemento" id="alcalinoTerrosi" onclick="info(dati[3])">
+                <p id="numAtomico">4</p>
+                <h2 id="simbolo">Be</h2>
+                <p id="nome">Berilio</p>
+            </div>
+        </div>
+        <div class="periodo2">
+            <div class="elemento" id="semiMetallo" onclick="info(dati[4])">
+                <p id="numAtomico">5</p>
+                <h2 id="simbolo">B</h2>
+                <p id="nome">Boro</p>
+            </div>
+            <div class="elemento" id="nonMetalli" onclick="info(dati[5])">
+                <p id="numAtomico">6</p>
+                <h2 id="simbolo">C</h2>
+                <p id="nome">Carbonio</p>
+            </div>
+            <div class="elemento" id="nonMetalli" onclick="info(dati[6])">
+                <p id="numAtomico">7</p>
+                <h2 id="simbolo">N</h2>
+                <p id="nome">Azoto</p>
+            </div>
+            <div class="elemento" id="nonMetalli" onclick="info(dati[7])">
+                <p id="numAtomico">8</p>
+                <h2 id="simbolo">O</h2>
+                <p id="nome">Ossigeno</p>
+            </div>
+            <div class="elemento" id="alogeni" onclick="info(dati[8])">
+                <p id="numAtomico">9</p>
+                <h2 id="simbolo">F</h2>
+                <p id="nome">Fluoro</p>
+            </div>
+            <div class="elemento" id="gasNobili" onclick="info(dati[9])">
+                <p id="numAtomico">10</p>
+                <h2 id="simbolo">Ne</h2>
+                <p id="nome">Neon</p>
+            </div>
+        </div>
+
+        <!-- Periodo 3 -->
+        <div class="periodo1">
+            <div class="elemento" id="alcalini" onclick="info(dati[10])">
+                <p id="numAtomico">11</p>
+                <h2 id="simbolo">Na</h2>
+                <p id="nome">Sodio</p>
+            </div>
+            <div class="elemento" id="alcalinoTerrosi" onclick="info(dati[11])">
+                <p id="numAtomico">12</p>
+                <h2 id="simbolo">Mg</h2>
+                <p id="nome">Magnesio</p>
+            </div>
+        </div>
+        <div class="periodo2">
+            <div class="elemento" id="metalli" onclick="info(dati[12])">
+                <p id="numAtomico">13</p>
+                <h2 id="simbolo">Al</h2>
+                <p id="nome">Alluminio</p>
+            </div>
+            <div class="elemento" id="semiMetallo" onclick="info(dati[13])">
+                <p id="numAtomico">14</p>
+                <h2 id="simbolo">Si</h2>
+                <p id="nome">Silicio</p>
+            </div>
+            <div class="elemento" id="nonMetalli" onclick="info(dati[14])">
+                <p id="numAtomico">15</p>
+                <h2 id="simbolo">P</h2>
+                <p id="nome">Fosforo</p>
+            </div>
+            <div class="elemento" id="nonMetalli" onclick="info(dati[15])">
+                <p id="numAtomico">16</p>
+                <h2 id="simbolo">S</h2>
+                <p id="nome">Zolfo</p>
+            </div>
+            <div class="elemento" id="alogeni" onclick="info(dati[16])">
+                <p id="numAtomico">17</p>
+                <h2 id="simbolo">Cl</h2>
+                <p id="nome">Cloro</p>
+            </div>
+            <div class="elemento" id="gasNobili" onclick="info(dati[17])">
+                <p id="numAtomico">18</p>
+                <h2 id="simbolo">Ar</h2>
+                <p id="nome">Argon</p>
+            </div>
+        </div>
+
+        <!-- Periodo 4 -->
+        <div class="periodo1">
+            <div class="elemento" id="alcalini" onclick="info(dati[18])">
+                <p id="numAtomico">19</p>
+                <h2 id="simbolo">K</h2>
+                <p id="nome">Potassio</p>
+            </div>
+            <div class="elemento" id="alcalinoTerrosi" onclick="info(dati[19])">
+                <p id="numAtomico">20</p>
+                <h2 id="simbolo">Ca</h2>
+                <p id="nome">Calcio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[20])">
+                <p id="numAtomico">21</p>
+                <h2 id="simbolo">Sc</h2>
+                <p id="nome">Scandio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[21])">
+                <p id="numAtomico">22</p>
+                <h2 id="simbolo">Ti</h2>
+                <p id="nome">Titanio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[22])">
+                <p id="numAtomico">23</p>
+                <h2 id="simbolo">V</h2>
+                <p id="nome">Vanadio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[23])">
+                <p id="numAtomico">24</p>
+                <h2 id="simbolo">Cr</h2>
+                <p id="nome">Cromo</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[24])">
+                <p id="numAtomico">25</p>
+                <h2 id="simbolo">Mn</h2>
+                <p id="nome">Manganese</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[25])">
+                <p id="numAtomico">26</p>
+                <h2 id="simbolo">Fe</h2>
+                <p id="nome">Ferro</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[26])">
+                <p id="numAtomico">27</p>
+                <h2 id="simbolo">Co</h2>
+                <p id="nome">Cobalto</p>
+            </div>
+        </div>
+        <div class="periodo2">
+            <div class="elemento" id="metalli" onclick="info(dati[27])">
+                <p id="numAtomico">28</p>
+                <h2 id="simbolo">Ni</h2>
+                <p id="nome">Nichel</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[28])">
+                <p id="numAtomico">29</p>
+                <h2 id="simbolo">Cu</h2>
+                <p id="nome">Rame</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[29])">
+                <p id="numAtomico">30</p>
+                <h2 id="simbolo">Zn</h2>
+                <p id="nome">Zinco</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[30])">
+                <p id="numAtomico">31</p>
+                <h2 id="simbolo">Ga</h2>
+                <p id="nome">Gallio</p>
+            </div>
+            <div class="elemento" id="semiMetallo" onclick="info(dati[31])">
+                <p id="numAtomico">32</p>
+                <h2 id="simbolo">Ge</h2>
+                <p id="nome">Germanio</p>
+            </div>
+            <div class="elemento" id="semiMetallo" onclick="info(dati[32])">
+                <p id="numAtomico">33</p>
+                <h2 id="simbolo">As</h2>
+                <p id="nome">Arsenico</p>
+            </div>
+            <div class="elemento" id="nonMetalli" onclick="info(dati[33])">
+                <p id="numAtomico">34</p>
+                <h2 id="simbolo">Se</h2>
+                <p id="nome">Selenio</p>
+            </div>
+            <div class="elemento" id="alogeni" onclick="info(dati[34])">
+                <p id="numAtomico">35</p>
+                <h2 id="simbolo">Br</h2>
+                <p id="nome">Bromo</p>
+            </div>
+            <div class="elemento" id="gasNobili" onclick="info(dati[35])">
+                <p id="numAtomico">36</p>
+                <h2 id="simbolo">Kr</h2>
+                <p id="nome">Kripton</p>
+            </div>
+        </div>
+
+        <!-- Periodo 5 -->
+        <div class="periodo1">
+            <div class="elemento" id="alcalini" onclick="info(dati[36])">
+                <p id="numAtomico">37</p>
+                <h2 id="simbolo">Rb</h2>
+                <p id="nome">Rubidio</p>
+            </div>
+            <div class="elemento" id="alcalinoTerrosi" onclick="info(dati[37])">
+                <p id="numAtomico">38</p>
+                <h2 id="simbolo">Sr</h2>
+                <p id="nome">Stronzio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[38])">
+                <p id="numAtomico">39</p>
+                <h2 id="simbolo">Y</h2>
+                <p id="nome">Ittrio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[39])">
+                <p id="numAtomico">40</p>
+                <h2 id="simbolo">Zr</h2>
+                <p id="nome">Zirconio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[40])">
+                <p id="numAtomico">41</p>
+                <h2 id="simbolo">Nb</h2>
+                <p id="nome">Niobio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[41])">
+                <p id="numAtomico">42</p>
+                <h2 id="simbolo">Mo</h2>
+                <p id="nome">Molibdeno</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[42])">
+                <p id="numAtomico">43</p>
+                <h2 id="simbolo">Tc</h2>
+                <p id="nome">Tecnezio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[43])">
+                <p id="numAtomico">44</p>
+                <h2 id="simbolo">Ru</h2>
+                <p id="nome">Rutenio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[44])">
+                <p id="numAtomico">45</p>
+                <h2 id="simbolo">Rh</h2>
+                <p id="nome">Rodio</p>
+            </div>
+        </div>
+        <div class="periodo2">
+            <div class="elemento" id="metalli" onclick="info(dati[45])">
+                <p id="numAtomico">46</p>
+                <h2 id="simbolo">Pd</h2>
+                <p id="nome">Palladio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[46])">
+                <p id="numAtomico">47</p>
+                <h2 id="simbolo">Ag</h2>
+                <p id="nome">Argento</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[47])">
+                <p id="numAtomico">48</p>
+                <h2 id="simbolo">Cd</h2>
+                <p id="nome">Cadmio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[48])">
+                <p id="numAtomico">49</p>
+                <h2 id="simbolo">In</h2>
+                <p id="nome">Indio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[49])">
+                <p id="numAtomico">50</p>
+                <h2 id="simbolo">Sn</h2>
+                <p id="nome">Stagno</p>
+            </div>
+            <div class="elemento" id="semiMetallo" onclick="info(dati[50])">
+                <p id="numAtomico">51</p>
+                <h2 id="simbolo">Sb</h2>
+                <p id="nome">Antimonio</p>
+            </div>
+            <div class="elemento" id="semiMetallo" onclick="info(dati[51])">
+                <p id="numAtomico">52</p>
+                <h2 id="simbolo">Te</h2>
+                <p id="nome">Tellurio</p>
+            </div>
+            <div class="elemento" id="alogeni" onclick="info(dati[52])">
+                <p id="numAtomico">53</p>
+                <h2 id="simbolo">I</h2>
+                <p id="nome">Iodio</p>
+            </div>
+            <div class="elemento" id="gasNobili" onclick="info(dati[53])">
+                <p id="numAtomico">54</p>
+                <h2 id="simbolo">Xe</h2>
+                <p id="nome">Xenon</p>
+            </div>
+        </div>
+
+        <!-- Periodo 6 -->
+        <div class="periodo1">
+            <div class="elemento" id="alcalini" onclick="info(dati[54])">
+                <p id="numAtomico">55</p>
+                <h2 id="simbolo">Cs</h2>
+                <p id="nome">Cesio</p>
+            </div>
+            <div class="elemento" id="alcalinoTerrosi" onclick="info(dati[55])">
+                <p id="numAtomico">56</p>
+                <h2 id="simbolo">Ba</h2>
+                <p id="nome">Bario</p>
+            </div>
+            <!-- <div class="vuoto" style="border-left-color: red;"></div> -->
+            <div class="vuoto"></div>
+            <div class="elemento" id="metalli" onclick="info(dati[71])">
+                <p id="numAtomico">72</p>
+                <h2 id="simbolo">Hf</h2>
+                <p id="nome">Afnio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[72])">
+                <p id="numAtomico">73</p>
+                <h2 id="simbolo">Ta</h2>
+                <p id="nome">Tantalio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[73])">
+                <p id="numAtomico">74</p>
+                <h2 id="simbolo">W</h2>
+                <p id="nome">Wolframio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[74])">
+                <p id="numAtomico">75</p>
+                <h2 id="simbolo">Re</h2>
+                <p id="nome">Renio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[75])">
+                <p id="numAtomico">76</p>
+                <h2 id="simbolo">Os</h2>
+                <p id="nome">Osmio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[76])">
+                <p id="numAtomico">77</p>
+                <h2 id="simbolo">Ir</h2>
+                <p id="nome">Iridio</p>
+            </div>
+        </div>
+        <div class="periodo2">
+            <div class="elemento" id="metalli" onclick="info(dati[77])">
+                <p id="numAtomico">78</p>
+                <h2 id="simbolo">Pt</h2>
+                <p id="nome">Platino</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[78])">
+                <p id="numAtomico">79</p>
+                <h2 id="simbolo">Au</h2>
+                <p id="nome">Oro</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[79])">
+                <p id="numAtomico">80</p>
+                <h2 id="simbolo">Hg</h2>
+                <p id="nome">Mercurio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[80])">
+                <p id="numAtomico">81</p>
+                <h2 id="simbolo">Tl</h2>
+                <p id="nome">Tallio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[81])">
+                <p id="numAtomico">82</p>
+                <h2 id="simbolo">Pb</h2>
+                <p id="nome">Piombo</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[82])">
+                <p id="numAtomico">83</p>
+                <h2 id="simbolo">Bi</h2>
+                <p id="nome">Bismuto</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[83])">
+                <p id="numAtomico">84</p>
+                <h2 id="simbolo">Po</h2>
+                <p id="nome">Polonio</p>
+            </div>
+            <div class="elemento" id="semiMetallo" onclick="info(dati[84])">
+                <p id="numAtomico">85</p>
+                <h2 id="simbolo">At</h2>
+                <p id="nome">Astato</p>
+            </div>
+            <div class="elemento" id="gasNobili" onclick="info(dati[85])">
+                <p id="numAtomico">86</p>
+                <h2 id="simbolo">Rn</h2>
+                <p id="nome">Radon</p>
+            </div>
+        </div>
+
+        <!-- Periodo 7 -->
+        <div class="periodo1">
+            <div class="elemento" id="alcalini" onclick="info(dati[86])">
+                <p id="numAtomico">87</p>
+                <h2 id="simbolo">Fr</h2>
+                <p id="nome">Francio</p>
+            </div>
+            <div class="elemento" id="alcalinoTerrosi" onclick="info(dati[87])">
+                <p id="numAtomico">88</p>
+                <h2 id="simbolo">Ra</h2>
+                <p id="nome">Radio</p>
+            </div>
+            <div class="vuoto"></div>
+            <div class="elemento" id="metalli" onclick="info(dati[103])">
+                <p id="numAtomico">104</p>
+                <h2 id="simbolo">Rf</h2>
+                <p id="nome">Rutherfordio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[104])">
+                <p id="numAtomico">105</p>
+                <h2 id="simbolo">Db</h2>
+                <p id="nome">Dubnio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[105])">
+                <p id="numAtomico">106</p>
+                <h2 id="simbolo">Sg</h2>
+                <p id="nome">Seaborgio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[106])">
+                <p id="numAtomico">107</p>
+                <h2 id="simbolo">Bh</h2>
+                <p id="nome">Bohrio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[107])">
+                <p id="numAtomico">108</p>
+                <h2 id="simbolo">Hs</h2>
+                <p id="nome">Hassio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[108])">
+                <p id="numAtomico">109</p>
+                <h2 id="simbolo">Mt</h2>
+                <p id="nome">Meitnerio</p>
+            </div>
+        </div>
+        <div class="periodo2">
+            <div class="elemento" id="metalli" onclick="info(dati[109])">
+                <p id="numAtomico">110</p>
+                <h2 id="simbolo">Ds</h2>
+                <p id="nome">Darmstadio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[110])">
+                <p id="numAtomico">111</p>
+                <h2 id="simbolo">Rg</h2>
+                <p id="nome">Roentgenio</p>
+            </div>
+            <div class="elemento" id="metalli" onclick="info(dati[111])">
+                <p id="numAtomico">112</p>
+                <h2 id="simbolo">Cn</h2>
+                <p id="nome">Copernicio</p>
+            </div>
+            <div class="elemento" onclick="info(dati[112])">
+                <p id="numAtomico">113</p>
+                <h2 id="simbolo">Nh</h2>
+                <p id="nome">Nihonio</p>
+            </div>
+            <div class="elemento" onclick="info(dati[113])">
+                <p id="numAtomico">114</p>
+                <h2 id="simbolo">Fl</h2>
+                <p id="nome">Flerovio</p>
+            </div>
+            <div class="elemento" onclick="info(dati[114])">
+                <p id="numAtomico">115</p>
+                <h2 id="simbolo">Mc</h2>
+                <p id="nome">Moscovio</p>
+            </div>
+            <div class="elemento" onclick="info(dati[115])">
+                <p id="numAtomico">116</p>
+                <h2 id="simbolo">Lv</h2>
+                <p id="nome">Livermorio</p>
+            </div>
+            <div class="elemento" onclick="info(dati[116])">
+                <p id="numAtomico">117</p>
+                <h2 id="simbolo">Ts</h2>
+                <p id="nome">Tennessinio</p>
+            </div>
+            <div class="elemento" onclick="info(dati[117])">
+                <p id="numAtomico">118</p>
+                <h2 id="simbolo">Og</h2>
+                <p id="nome">Oganessio</p>
+            </div>
+        </div>
+
+        <!-- Blocco f periodo 6 -->
+        <div class="bloccoF" style="padding-top: 20px;">
+            <div class="elemento" id="lantanidi" onclick="info(dati[56])">
+                <p id="numAtomico">57</p>
+                <h2 id="simbolo">La</h2>
+                <p id="nome">Lantanio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[57])">
+                <p id="numAtomico">58</p>
+                <h2 id="simbolo">Ce</h2>
+                <p id="nome">Cerio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[58])">
+                <p id="numAtomico">57</p>
+                <h2 id="simbolo">Pr</h2>
+                <p id="nome">Praseodimio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[59])">
+                <p id="numAtomico">60</p>
+                <h2 id="simbolo">Nd</h2>
+                <p id="nome">Neodimio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[60])">
+                <p id="numAtomico">61</p>
+                <h2 id="simbolo">Pm</h2>
+                <p id="nome">Promezio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[61])">
+                <p id="numAtomico">62</p>
+                <h2 id="simbolo">Sm</h2>
+                <p id="nome">Samario</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[62])">
+                <p id="numAtomico">63</p>
+                <h2 id="simbolo">Eu</h2>
+                <p id="nome">Europio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[63])">
+                <p id="numAtomico">64</p>
+                <h2 id="simbolo">Gd</h2>
+                <p id="nome">Gadolinio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[64])">
+                <p id="numAtomico">65</p>
+                <h2 id="simbolo">Tb</h2>
+                <p id="nome">Terbio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[65])">
+                <p id="numAtomico">66</p>
+                <h2 id="simbolo">Dy</h2>
+                <p id="nome">Disprosio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[66])">
+                <p id="numAtomico">67</p>
+                <h2 id="simbolo">Ho</h2>
+                <p id="nome">Olmio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[67])">
+                <p id="numAtomico">68</p>
+                <h2 id="simbolo">Er</h2>
+                <p id="nome">Erbio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[68])">
+                <p id="numAtomico">69</p>
+                <h2 id="simbolo">Tm</h2>
+                <p id="nome">Tulio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[69])">
+                <p id="numAtomico">70</p>
+                <h2 id="simbolo">Yb</h2>
+                <p id="nome">Itterbio</p>
+            </div>
+            <div class="elemento" id="lantanidi" onclick="info(dati[70])">
+                <p id="numAtomico">71</p>
+                <h2 id="simbolo">Lu</h2>
+                <p id="nome">Lutezio</p>
+            </div>
+        </div>
+
+        <!-- Blocco f periodo 7 -->
+        <div class="bloccoF">
+            <div class="elemento" id="attinidi" onclick="info(dati[88])">
+                <p id="numAtomico">89</p>
+                <h2 id="simbolo">Ac</h2>
+                <p id="nome">Attinio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[89])">
+                <p id="numAtomico">90</p>
+                <h2 id="simbolo">Th</h2>
+                <p id="nome">Torino</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[90])">
+                <p id="numAtomico">91</p>
+                <h2 id="simbolo">Pa</h2>
+                <p id="nome">Protattinio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[91])">
+                <p id="numAtomico">92</p>
+                <h2 id="simbolo">U</h2>
+                <p id="nome">Uranio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[92])">
+                <p id="numAtomico">93</p>
+                <h2 id="simbolo">Np</h2>
+                <p id="nome">Neptunio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[93])">
+                <p id="numAtomico">94</p>
+                <h2 id="simbolo">Pu</h2>
+                <p id="nome">Plutonio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[94])">
+                <p id="numAtomico">95</p>
+                <h2 id="simbolo">Am</h2>
+                <p id="nome">Americio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[95])">
+                <p id="numAtomico">96</p>
+                <h2 id="simbolo">Cm</h2>
+                <p id="nome">Curio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[96])">
+                <p id="numAtomico">97</p>
+                <h2 id="simbolo">Bk</h2>
+                <p id="nome">Berkelio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[97])">
+                <p id="numAtomico">98</p>
+                <h2 id="simbolo">Cf</h2>
+                <p id="nome">Californio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[98])">
+                <p id="numAtomico">99</p>
+                <h2 id="simbolo">Es</h2>
+                <p id="nome">Einstenio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[99])">
+                <p id="numAtomico">100</p>
+                <h2 id="simbolo">Fm</h2>
+                <p id="nome">Fermio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[100])">
+                <p id="numAtomico">101</p>
+                <h2 id="simbolo">Md</h2>
+                <p id="nome">Mendelevio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[101])">
+                <p id="numAtomico">102</p>
+                <h2 id="simbolo">No</h2>
+                <p id="nome">Nobelio</p>
+            </div>
+            <div class="elemento" id="attinidi" onclick="info(dati[102])">
+                <p id="numAtomico">103</p>
+                <h2 id="simbolo">Lr</h2>
+                <p id="nome">Laurenzio</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
